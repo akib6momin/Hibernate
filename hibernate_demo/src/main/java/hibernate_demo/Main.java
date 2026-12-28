@@ -8,6 +8,11 @@ import org.hibernate.cfg.Configuration;
 public class Main {
 
 	public static void main(String[] args) {
+		
+		Alien a = new Alien();
+		a.setId(1);
+		a.setName("Akib");
+		a.setTech("AI");
 
 		
 		SessionFactory factory  = new Configuration()
@@ -17,12 +22,12 @@ public class Main {
 		
 		Session session = factory.openSession();
 		
+		Transaction tran = session.beginTransaction();
 		
-//		Alien a = session.byId(Alien.class).getReference(1);   lazy fetching 
+		session.merge(a);
 		
-		Alien a = session.find(Alien.class, 102);
+		tran.commit();
 		
-		System.out.println(a);
 		
 
 	}
