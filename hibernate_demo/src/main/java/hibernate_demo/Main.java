@@ -10,8 +10,8 @@ public class Main {
 	public static void main(String[] args) {
 		
 		Alien a = new Alien();
-		a.setId(1);
-		a.setName("Akib");
+		a.setId(4);
+		a.setName("John");
 		a.setTech("AI");
 
 		
@@ -24,7 +24,7 @@ public class Main {
 		
 		Transaction tran = session.beginTransaction();
 		
-		session.merge(a);
+		session.remove(a);
 		
 		tran.commit();
 		
