@@ -9,25 +9,21 @@ public class Main {
 
 	public static void main(String[] args) {
 
-		Alien a = new Alien();
 		
-		a.setId(1);
-		a.setName("Akib");
-		a.setTech("Java");
-		
-		Configuration config = new Configuration();
-		config.addAnnotatedClass(Alien.class);
-		config.configure();
-		
-		SessionFactory factory  = config.buildSessionFactory();
+		SessionFactory factory  = new Configuration()
+				.addAnnotatedClass(Alien.class)
+				.configure()
+				.buildSessionFactory();
 		
 		Session session = factory.openSession();
 		
-		Transaction tran = session.beginTransaction();
 		
-		session.persist(a);
+//		Alien a = session.byId(Alien.class).getReference(1);   lazy fetching 
 		
-		tran.commit();
+		Alien a = session.find(Alien.class, 102);
+		
+		System.out.println(a);
+		
 
 	}
 
